@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import Enum
 
 
@@ -41,3 +41,15 @@ class SupportRequestResult:
     action_taken: ActionTaken
     customer_facing_response: str
     recommended_next_action: str | None
+
+
+@dataclass(frozen=True)
+class ClassificationResult:
+    intent: Intent
+    sentiment: Sentiment
+    urgency: Urgency
+    needs_clarification: bool
+    needs_escalation: bool
+    key_details: list[str] = field(default_factory=list)
+    missing_info: list[str] = field(default_factory=list)
+    raw_message: str = ""
